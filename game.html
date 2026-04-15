@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voxel Game - Physics for Teens</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        #game-container {
+            width: 100%;
+            height: 600px; /* Or whatever fixed height or 100vh you prefer */
+            background-color: #87CEEB; /* Sky blue background */
+            position: relative;
+            overflow: hidden;
+            border: 2px solid #333;
+            margin-top: 20px;
+        }
+
+        #blocker {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            z-index: 10;
+        }
+
+        #instructions {
+            text-align: center;
+            cursor: pointer;
+        }
+
+        #crosshair {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        #crosshair::before, #crosshair::after {
+            content: "";
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+
+        #crosshair::before {
+            top: 9px;
+            left: 0;
+            width: 20px;
+            height: 2px;
+        }
+
+        #crosshair::after {
+            top: 0;
+            left: 9px;
+            width: 2px;
+            height: 20px;
+        }
+    </style>
+    <!-- Import maps polyfill -->
+    <script async src="https://unpkg.com/es-module-shims@1.8.0/dist/es-module-shims.js"></script>
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <h1>Voxel Game Explorer</h1>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="kinematics.html">Kinematics</a></li>
+            <li><a href="dynamics.html">Dynamics</a></li>
+            <li><a href="energy.html">Energy, Work, and Power</a></li>
+            <li><a href="game.html">Voxel Game</a></li>
+        </ul>
+    </nav>
+    <main>
+        <p>Explore a simple voxel world! Click to play.</p>
+        <div id="game-container">
+            <div id="blocker">
+                <div id="instructions">
+                    <p style="font-size:36px">
+                        Click to play
+                    </p>
+                    <p>
+                        Move: WASD<br/>
+                        Jump: SPACE<br/>
+                        Look: MOUSE
+                    </p>
+                </div>
+            </div>
+            <div id="crosshair"></div>
+        </div>
+    </main>
+    <footer>
+        <p>&copy; 2023 Physics for Teens</p>
+    </footer>
+    <script type="module" src="game.js"></script>
+</body>
+</html>
